@@ -1,4 +1,5 @@
-on early-boot
+# Recovery init never fires early boot; chowns must run on boot.
+on boot
     wait /sys/class/leds/cs40l25:vibrator/device
 
     mkdir /mnt/vendor/persist/haptics 0770 system system
@@ -62,4 +63,5 @@ service vendor.vibrator.cs40l25 /vendor/bin/hw/android.hardware.vibrator-service
         state
         "
 
+    seclabel u:r:recovery:s0
     disabled
