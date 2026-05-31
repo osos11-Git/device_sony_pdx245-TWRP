@@ -38,13 +38,16 @@ on boot
     chown system system /sys/class/leds/cs40l25:vibrator/duration
     chown system system /sys/class/leds/cs40l25:vibrator/state
 
-    enable vendor.vibrator.cs40l25
+    start vendor.vibrator.cs40l25
 
-service vendor.vibrator.cs40l25 /vendor/bin/hw/android.hardware.vibrator-service.cs40l25
+service vendor.vibrator.cs40l25 /system/bin/hw/android.hardware.vibrator-service.cs40l25
     class hal
     user system
     group system
 
+    # Binary and its vendor libs live in the ramdisk /system (not /vendor) so the
+    # real vendor partition is never held open and can stay unmounted for flashing.
+    setenv LD_LIBRARY_PATH /system/lib64
     setenv PROPERTY_PREFIX ro.vibrator.hal.
 
     setenv HWAPI_PATH_PREFIX /sys/class/leds/cs40l25:vibrator/
