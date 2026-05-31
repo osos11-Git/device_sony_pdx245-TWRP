@@ -1,4 +1,4 @@
-# TWRP device tree for Xperia 1 VI
+# OrangeFox device tree for Xperia 1 VI
 
 Xperia 1 VI (codenamed _"pdx245"_) is a high end smartphone from Sony.
 
@@ -27,9 +27,11 @@ Works:
 
 - [X] ADB
 - [X] Backup
+- [X] Brightness
 - [X] Decryption
-- [X] Display
+- [X] Display / Touch
 - [X] MTP
+- [X] Torch / Flashlight
 - [X] USB OTG / microSD
 - [X] Vibrator
 
@@ -38,8 +40,9 @@ Untested:
 - [ ] Flashing
 - [ ] Restore
 - [ ] Sideload
+- [ ] OrangeFox addon menus (Magisk, KernelSU modules, Fox addons)
 
-## To use it:
+## To use it
 
 ```
 fastboot flash recovery recovery.img
