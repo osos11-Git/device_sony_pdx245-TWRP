@@ -2,6 +2,6 @@
   {
     "repository": "device_sony_sm8650-common-TWRP",
     "target_path": "device/sony/sm8650-common",
-    "branch": "android-12.1"
+    "branch": "android-14.1-fox"
   }
 ]
